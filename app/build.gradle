@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdk 35
-    namespace 'us.spotco.maps'
+    namespace 'org.selfes.cartesmaps'
     android.buildFeatures.buildConfig true
     dependenciesInfo {
         // Disable including dependency metadata when building APKs
@@ -11,7 +11,7 @@ android {
         includeInBundle = false
     }
     defaultConfig {
-        applicationId "us.spotco.maps"
+        applicationId "org.selfes.cartesmaps"
         minSdkVersion 21
         targetSdk 35
         versionCode 50
