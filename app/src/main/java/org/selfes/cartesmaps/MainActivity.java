@@ -14,7 +14,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
-package us.spotco.maps;
+package org.selfes.cartesmaps;
 
 import android.Manifest;
 import android.app.Activity;
@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        String urlToLoad = "https://www.google.com/maps";
+        String urlToLoad = "https://cartes.app";
         try {
             Intent intent = getIntent();
             Uri data = intent.getData();
@@ -124,7 +124,7 @@ public class MainActivity extends Activity {
             if (data.toString().startsWith("https://")) {
                 urlToLoad = data.toString();
             } else if (data.toString().startsWith("geo:")) {
-                urlToLoad = "https://www.google.com/maps/place/" + data.toString().substring(4);
+                urlToLoad = "https://cartes.app/?geo=" + data.toString().substring(4);
             }
         } catch (Exception e) {
             Log.d(TAG, "No or Invalid URL passed. Opening homepage instead.");
@@ -148,7 +148,7 @@ public class MainActivity extends Activity {
         resetWebView(false);
         mapsCookieManager.setAcceptCookie(true);
         mapsCookieManager.setAcceptThirdPartyCookies(mapsWebView, false);
-        mapsCookieManager.setCookie(".google.com", "SOCS=CAI;");
+        //mapsCookieManager.setCookie(".google.com", "SOCS=CAI;");
         initURLs();
 
         //Lister for Link sharing
@@ -180,7 +180,7 @@ public class MainActivity extends Activity {
                         }
                     }
                 }
-                if (origin.contains("google.com")) {
+                if (origin.contains("cartes.app")) {
                     callback.invoke(origin, true, false);
                 }
             }
@@ -246,16 +246,7 @@ public class MainActivity extends Activity {
                 }
                 if (!request.getUrl().toString().startsWith("https://")) {
                     Log.d(TAG, "[shouldOverrideUrlLoading][NON-HTTPS] Blocked access to " + request.getUrl().toString());
-                    if (request.getUrl().toString().startsWith("intent://maps.app.goo.gl/?link=")){
-                        String url = request.getUrl().toString();
-                        String encodedURL = url.split("intent://maps\\.app\\.goo\\.gl/\\?link=")[1];
-                        try {
-                            String decodedURL = URLDecoder.decode(encodedURL, "UTF-8");
-                            mapsWebView.loadUrl(decodedURL);
-                        } catch (UnsupportedEncodingException e) {
-                            throw new RuntimeException(e);
-                        }
-                    } else if (request.getUrl().toString().startsWith("http://")){
+                    if (request.getUrl().toString().startsWith("http://")){
                         new AlertDialog.Builder(context)
                             .setTitle(R.string.title_open_link)
                             .setIcon(R.drawable.ic_warning) // Set the alert icon
@@ -332,21 +323,9 @@ public class MainActivity extends Activity {
                 saveSelectedLanguage(url);
 
                 //Remove Banner
-                view.evaluateJavascript("var head = document.getElementsByTagName('head');\n" +
-                        "if (head.length > 0) {\n" +
-                        "    var style = document.createElement('style');\n" +
-                        "    style.setAttribute('type', 'text/css');\n" +
-                        "    style.textContent = `.ml-persistent-promo-banner {\n" +
-                        "        display: none !important;\n" +
-                        "    }\n" +
-                        "    #app {\n" +
-                        "        top: 0 !important\n" +
-                        "    }\n" +
-                        "    #google-feedback, #google-feedback-submit-frame {\n" +
-                        "        display: none !important;\n" +
-                        "    }`;\n" +
-                        "    head[0].appendChild(style);\n" +
-                        "}",null);
+                view.evaluateJavascript(
+                        "localStorage.setItem('installation-status', 'user-installed-manually');",
+                        null);
             }
         });
 
@@ -423,47 +402,14 @@ public class MainActivity extends Activity {
 
     private static void initURLs() {
         //Allowed Domains
-        allowedDomains.add("apis.google.com");
-        allowedDomains.add("consent.google.com");
-        allowedDomains.add("fonts.gstatic.com");
-        allowedDomains.add("google.com");
-        allowedDomains.add("khms0.google.com");
-        allowedDomains.add("khms1.google.com");
-        allowedDomains.add("khms2.google.com");
-        allowedDomains.add("khms3.google.com");
-        allowedDomains.add("maps.app.goo.gl");
-        allowedDomains.add("maps.google.com");
-        allowedDomains.add("maps.gstatic.com");
-        allowedDomains.add("ssl.gstatic.com");
-        allowedDomainsStart.add("streetviewpixels");
-        allowedDomains.add("www.google.com");
-        allowedDomains.add("www.gstatic.com");
-        allowedDomainsStart.add("consent.google."); //TODO: better cctld handling
-        allowedDomainsEnd.add(".googleusercontent.com");
-
-        //Blocked Domains
-        blockedURLs.add("analytics.google.com");
-        blockedURLs.add("clientmetrics-pa.googleapis.com");
-        blockedURLs.add("doubleclick.com");
-        blockedURLs.add("doubleclick.net");
-        blockedURLs.add("googleadservices.com");
-        blockedURLs.add("google-analytics.com");
-        blockedURLs.add("googlesyndication.com");
-        blockedURLs.add("tpc.googlesyndication.com");
-        blockedURLs.add("pagead.l.google.com");
-        blockedURLs.add("partnerad.l.google.com");
-        blockedURLs.add("video-stats.video.google.com");
-        blockedURLs.add("wintricksbanner.googlepages.com");
-        blockedURLs.add("www-google-analytics.l.google.com");
-        blockedURLs.add("gstaticadssl.l.google.com");
-        blockedURLs.add("csp.withgoogle.com");
-
-        //Blocked URLs
-        blockedURLs.add("google.com/maps/preview/log204");
-        blockedURLs.add("google.com/gen_204");
-        blockedURLs.add("play.google.com/log");
-        blockedURLs.add("/gen_204?");
-        blockedURLs.add("/log204?");
+        allowedDomains.add("cartes.app");
+        allowedDomains.add("stats.cartes.app");
+        allowedDomains.add("serveur.cartes.app");
+        allowedDomains.add("serveur2.cartes.app");
+        allowedDomains.add("overpass.cartes.app");
+        allowedDomains.add("query.wikidata.org");
+        allowedDomains.add("api.panoramax.xyz");
+        allowedDomains.add("commons.wikimedia.org");
     }
 
     private LocationListener getNewLocationListener() {

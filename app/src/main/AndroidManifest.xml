@@ -28,55 +28,9 @@
 
                 <data
                     android:scheme="https"
-                    android:host="www.google.com"
-                    android:pathPrefix="/maps" />
+                    android:host="cartes.app" />
             </intent-filter>
 
-            <intent-filter android:label="@string/intent_string">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:scheme="https"
-                    android:host="google.com"
-                    android:pathPrefix="/maps" />
-            </intent-filter>
-
-            <intent-filter android:label="@string/intent_string">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:scheme="https"
-                    android:host="maps.google.com" />
-            </intent-filter>
-
-            <intent-filter android:label="@string/intent_string">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:scheme="https"
-                    android:host="maps.app.goo.gl" />
-            </intent-filter>
-
-            <intent-filter android:label="@string/intent_string">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:scheme="https"
-                    android:host="goo.gl"
-                    android:pathPrefix="/maps" />
-            </intent-filter>
             <intent-filter android:label="@string/intent_string">
                 <action android:name="android.intent.action.VIEW" />
 

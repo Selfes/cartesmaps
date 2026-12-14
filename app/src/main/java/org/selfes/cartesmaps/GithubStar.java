@@ -1,4 +1,4 @@
-package us.spotco.maps;
+package org.selfes.cartesmaps;
 
 import android.app.AlertDialog;
 import android.content.Context;
