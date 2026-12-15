@@ -5,6 +5,25 @@ Since the developers of this app do not agree to this requirement, this app will
 work on certified Android devices after that time.
 ```
 
+Cartes WV
+========
+
+**(Disclaimer: This app is not affiliated with, associated with, endorsed by, or officially connected to [Cartes](https://cartes.app/).)**
+
+Forked from https://github.com/woheller69/maps which itself was forked from https://github.com/Divested-Mobile/maps which has been archived by the developer.
+
+Overview
+--------
+
+This is a "simple" WebView Wrapper for https://cartes.app with a few QoL-improvements and an inelegant geolocation workaround (to make it work for certain devices).
+
+If you want to show support, please consider donating to the [Cartes (Maps)](https://cartes.app/?abonnement=oui), [OpenStreetMap](https://supporting.openstreetmap.org/donate/) or [all the other projects in the credits](https://codeberg.org/cartes/web#credits)!
+
+<u>**The text below is mostly kept for posterity**</u>:
+
+---
+---
+
 ## Donate
 <pre>Send a coffee to 
 woheller69@t-online.de 
