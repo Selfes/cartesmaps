@@ -339,13 +339,13 @@ public class MainActivity extends Activity {
         mapsWebSettings.setJavaScriptEnabled(true);
         mapsWebSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
         mapsWebSettings.setGeolocationEnabled(true);
+        mapsWebSettings.setDomStorageEnabled(true);
         //Disable some WebView features
         mapsWebSettings.setAllowContentAccess(false);
         mapsWebSettings.setAllowFileAccess(false);
         mapsWebSettings.setBuiltInZoomControls(false);
         mapsWebSettings.setDatabaseEnabled(false);
         mapsWebSettings.setDisplayZoomControls(false);
-        mapsWebSettings.setDomStorageEnabled(false);
         mapsWebSettings.setSaveFormData(false);
         //Change the User-Agent
         mapsWebSettings.setUserAgentString("Mozilla/5.0 (Linux; Unspecified Device) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36");
