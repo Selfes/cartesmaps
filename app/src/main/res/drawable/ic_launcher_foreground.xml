@@ -1,15 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cartes.app logo circles + yellow navigation arrow. Viewport = icon.svg's 210x210 so the
+     numbers match the original artwork. The 108dp canvas keeps the big circle (diameter ~71dp)
+     inside the 72dp adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108"
-    android:tint="#FFC107">
-  <group android:scaleX="2.61"
-      android:scaleY="2.61"
-      android:translateX="22.68"
-      android:translateY="22.68">
+    android:viewportWidth="210"
+    android:viewportHeight="210">
     <path
-        android:fillColor="@android:color/white"
-        android:pathData="M12,2L4.5,20.29l0.71,0.71L12,18l6.79,3 0.71,-0.71z"/>
-  </group>
+        android:fillColor="#2988E6"
+        android:pathData="M35.045,104.805a68.792,68.792 0 1,0 137.584,0a68.792,68.792 0 1,0 -137.584,0z"/>
+    <path
+        android:fillColor="#185ABD"
+        android:pathData="M69.682,105.489a34.070,34.070 0 1,0 68.141,0a34.070,34.070 0 1,0 -68.141,0z"/>
+    <group
+        android:scaleX="2.4"
+        android:scaleY="2.4"
+        android:translateX="74.952"
+        android:translateY="77.889">
+        <path
+            android:fillColor="#FFC107"
+            android:pathData="M12,2L4.5,20.29l0.71,0.71L12,18l6.79,3 0.71,-0.71z"/>
+    </group>
 </vector>
