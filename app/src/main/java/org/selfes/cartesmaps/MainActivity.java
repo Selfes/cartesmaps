@@ -541,6 +541,9 @@ public class MainActivity extends Activity {
         allowedDomains.add("query.wikidata.org");
         allowedDomains.add("api.panoramax.xyz");
         allowedDomains.add("commons.wikimedia.org");
+        allowedDomains.add("www.openstreetmap.org");
+        allowedDomains.add("thumb.wikimedia.org");
+        allowedDomains.add("tiles.indoorequal.org");
     }
 
     private LocationListener getNewLocationListener() {
