@@ -544,6 +544,7 @@ public class MainActivity extends Activity {
         allowedDomains.add("www.openstreetmap.org");
         allowedDomains.add("thumb.wikimedia.org");
         allowedDomains.add("tiles.indoorequal.org");
+        allowedDomains.add("panoramax.openstreetmap.fr");
     }
 
     private LocationListener getNewLocationListener() {
